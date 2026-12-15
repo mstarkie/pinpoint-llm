@@ -1,0 +1,42 @@
+{"properties": [
+  {
+    "name": "pinpoint.llm.provider",
+    "type": "java.lang.String",
+    "description": "A webservice API for interaction with a backend LLM service"
+  },
+  {
+    "name": "pinpoint.llm.ollama.base-url",
+    "type": "java.lang.String",
+    "description": "Base URL of the Ollama server, including scheme, host, and port. The provider appends /api/chat."
+  },
+  {
+    "name": "pinpoint.llm.ollama.model",
+    "type": "java.lang.String",
+    "description": "Name and tag of the Ollama model used to review observations. The model must be installed on the configured Ollama server."
+  },
+  {
+    "name": "pinpoint.llm.ollama.connect-timeout",
+    "type": "java.lang.String",
+    "description": "Maximum time allowed to establish a connection to the Ollama server. Accepts duration values such as 5s or 1m"
+  },
+  {
+    "name": "pinpoint.llm.ollama.read-timeout",
+    "type": "java.lang.String",
+    "description": "Maximum time allowed to wait for the Ollama response. Allow sufficient time for model loading, reasoning, and answer generation."
+  },
+  {
+    "name": "pinpoint.llm.ollama.think",
+    "type": "java.lang.String",
+    "description": "Whether to request the model's thinking mode. Requires a compatible model. The service returns only the final answer and excludes separately reported thinking content."
+  },
+  {
+    "name": "pinpoint.llm.ollama.context-tokens",
+    "type": "java.lang.String",
+    "description": "Context window size, in tokens, requested from Ollama. Accommodates the instructions, observation, reasoning, and generated answer. Larger values generally require more memory."
+  },
+  {
+    "name": "pinpoint.llm.ollama.max-output-tokens",
+    "type": "java.lang.String",
+    "description": "Maximum number of tokens the model may generate per review, including thinking tokens when enabled. Responses that reach this limit before completion are rejected."
+  }
+]}
