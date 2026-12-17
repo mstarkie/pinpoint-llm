@@ -1,5 +1,35 @@
 {"properties": [
   {
+    "name": "pinpoint.llm.operations.think",
+    "type": "java.lang.Boolean",
+    "defaultValue": false,
+    "description": "Whether operation planning requests model thinking. Defaults to false with operation-specific JSON schemas to avoid exhausting the output budget. Independent of observation-review thinking."
+  },
+  {
+    "name": "pinpoint.llm.operations.template-id",
+    "type": "java.lang.String",
+    "defaultValue": "inspection-standard",
+    "description": "Configured document template identifier allowed in create-report proposals. The LLM cannot select another template."
+  },
+  {
+    "name": "pinpoint.llm.operations.destination-id",
+    "type": "java.lang.String",
+    "defaultValue": "inspection-reports",
+    "description": "Configured destination identifier allowed in upload proposals. The LLM cannot invent another destination."
+  },
+  {
+    "name": "pinpoint.llm.operations.email-recipients",
+    "type": "java.util.List<java.lang.String>",
+    "defaultValue": ["reviewer@example.com"],
+    "description": "Recipient addresses shown in email proposals. Model output must contain exactly this recipient set. The default address is for stub testing."
+  },
+  {
+    "name": "pinpoint.llm.operations.proposal-ttl",
+    "type": "java.time.Duration",
+    "defaultValue": "10m",
+    "description": "Time an operation proposal remains available for confirmation after model generation finishes. Expired proposals cannot start an operation."
+  },
+  {
     "name": "pinpoint.llm.provider",
     "type": "java.lang.String",
     "description": "A webservice API for interaction with a backend LLM service"
